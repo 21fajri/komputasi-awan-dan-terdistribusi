@@ -41,6 +41,21 @@ Jika kelompok kalian ingin coba platform lain (Railway, Fly.io, dll.) yang mungk
 1. Link app aktif: https://spectre9905.pythonanywhere.com/
 ![ss app dari browser](halaman%20utama.png)
 
+2. 2. Tabel Perbandingan Tanggung Jawab (Shared Responsibility Model)
+
+Dalam komputasi awan, pembagian tugas antara pengguna (*developer*) dan penyedia layanan PaaS mengikuti konsep **Shared Responsibility Model** (Model Tanggung Jawab Bersama). Pada model PaaS, penyedia platform mengelola seluruh infrastruktur hingga *runtime*, sehingga *developer* dapat fokus sepenuhnya pada kode aplikasi dan data.
+
+| Aspek / Lapisan | Tanggung Jawab Kalian (*Developer*) | Tanggung Jawab Platform PaaS (mis. PythonAnywhere) |
+| :--- | :--- | :--- |
+| **Kode Aplikasi & Logika Bisnis** | Menulis, menguji, dan memelihara kode Flask (`app.py`), *routing*, serta menangani *bug* aplikasi. | Tidak bertanggung jawab atas *error* atau celah keamanan di dalam kode aplikasi. |
+| **Data & Konfigurasi Aplikasi** | Mengelola data pengguna, *environment variables*, *API keys*, dan keamanan data sensitif. | Menyediakan mekanisme penyimpanan dan isolasi dasar antar-pengguna. |
+| **Dependensi Aplikasi** | Menentukan daftar *library* Python (seperti `Flask`) yang dibutuhkan aplikasi. | Menyediakan *environment* Python dan alat instalasi paket (`pip` / *virtualenv*). |
+| **Runtime & Web Server (WSGI)** | Memastikan variabel aplikasi sesuai standar WSGI (mis. objek `app`). | Mengelola versi Python, konfigurasi WSGI, serta *web server / reverse proxy* (Nginx/uWSGI). |
+| **Sistem Operasi & Patching** | Tidak perlu mengelola OS sama sekali. | Menginstal, memperbarui (*patching*), dan mengamankan OS *host* secara berkala. |
+| **Jaringan, Port & TLS/HTTPS** | Menggunakan URL publik yang diberikan platform. | Mengatur *routing* jaringan, *firewall*, *port binding*, serta penerbitan dan pembaruan sertifikat SSL/HTTPS otomatis. |
+| **Infrastruktur Fisik & Server** | Tidak perlu mengelola perangkat keras. | Menjaga ketersediaan (*uptime*), pendinginan, listrik, dan keamanan fisik *data center*. |
+
+
 ## Struktur Submission
 
 ```
