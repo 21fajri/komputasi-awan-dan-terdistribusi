@@ -17,7 +17,7 @@ Tidak terlihat informasi repositori, riwayat commit, maupun proses deployment
 pada file tersebut. Karena itu, faktor ini perlu diperiksa juga pada alur kerja
 kelompok, bukan disimpulkan hanya dari isi Python.
 
-**Perbaikan:**Aplikasi sebaiknya dikelola dalam satu repositori Git agar semua kode tersimpan di satu tempat. 
+**Perbaikan :** Aplikasi sebaiknya dikelola dalam satu repositori Git agar semua kode tersimpan di satu tempat. 
 Codebase yang sama digunakan untuk development, testing, dan production, tetapi setiap lingkungan tetap bisa 
 memiliki konfigurasi dan proses deployment yang berbeda. Dengan begitu, setiap perubahan kode dapat dilihat 
 melalui riwayat commit tanpa perlu membuat salinan proyek yang berbeda untuk setiap lingkungan. Sebagai bukti, 
@@ -71,6 +71,9 @@ atau komputer anggota kelompok lain sehingga proses pencatatan log dapat gagal.
 Platform deployment dapat mengumpulkan dan menyimpan output tersebut sesuai
 kebutuhannya. Dengan demikian, aplikasi tidak bergantung pada struktur folder
 lokal tertentu.
+
+## Alasan & Skenario Kegagalan Config Hardcoded
+- Penggunaan environment variable jauh lebih unggul dibandingkan konfigurasi hardcoded karena memisahkan kode dan konfigurasi, sehingga kode program (app/fixed_app.py) tetap identik di semua tempat sementara nilainya disuntikkan dari lingkungan saat aplikasi dijalankan. Hal ini meningkatkan portabilitas antar lingkungan pengembangan, staging, maupun produksi tanpa perlu mengedit file Python setiap berpindah mesin (menjaga Factor I Codebase), sekaligus memudahkan keamanan dan rotasi kredensial karena API key atau kata sandi database dapat diganti langsung pada pengaturan server atau secret manager tanpa mengubah kode maupun membuat commit baru. Sebaliknya, konfigurasi hardcoded dapat memicu beberapa skenario kegagalan serius. Pertama, kebocoran kredensial ke repositori publik ketika DATABASE_URL yang berisi kredensial dan PAYMENT_API_KEY (sk_live_...) ditulis langsung di bad_app.py lalu tidak sengaja terdorong ke GitHub publik, sehingga pihak luar dapat menyalahgunakan akses produksi dan penghapusan pada commit baru tidak cukup karena nilai lama tetap terekam permanen di riwayat git log sehingga seluruh kredensial wajib dirotasi. Kedua, salah target lingkungan yang berisiko merusak data produksi apabila alamat database atau endpoint pembayaran produksi (api.paymentgateway.example.com) tertanam tetap di kode sumber, sehingga saat tim menjalankan pengujian di laptop lokal tanpa menggantinya aplikasi berpotensi terhubung ke database produksi atau memicu transaksi ke sistem pembayaran live, berbeda dengan fixed_app.py yang memanfaatkan fungsi required_config() untuk langsung menghentikan aplikasi melalui RuntimeError jika environment variable belum diatur. Ketiga, asumsi path lokal dan ketidakcocokan multi-server akibat melakukan hardcode path seperti /Users/developer-a/foodgo/logs/app.log yang hanya berjalan di perangkat pembuatnya, namun akan langsung mengalami crash seperti FileNotFoundError atau PermissionError saat dijalankan di sistem operasi developer lain, container Docker, maupun platform PaaS.
 
 ## Ringkasan Perubahan di `app/fixed_app.py`
 
