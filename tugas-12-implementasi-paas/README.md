@@ -57,12 +57,12 @@ Dalam komputasi awan, pembagian tugas antara pengguna (*developer*) dan penyedia
 
 3. PaaS menjalankan aplikasi di sandbox terisolasi tanpa akses root atau sudo. Kalau aplikasi Anda memerlukan driver perangkat keras, modul kernel tertentu, atau paket apt/yum yang tidak ada di bawaan PaaS, dua masalah muncul. Build gagal karena Anda tidak bisa menjalankan sudo apt-get install untuk memasang dependensi OS. Aplikasi juga crash saat berjalan dengan ImportError atau OSError, karena sistem tidak menemukan shared library (.so) atau driver yang dicari.
 
-IaaS atau kontainer custom (Tugas 11) lebih tepat dibanding PaaS saat:
+   IaaS atau kontainer custom (Tugas 11) lebih tepat dibanding PaaS saat:
 
-Aplikasi butuh dependensi OS dan driver khusus. Contohnya library C/C++ tingkat sistem, driver GPU/CUDA untuk machine learning, atau versi tertentu dari ffmpeg dan tesseract yang tidak tersedia di PaaS.
-Anda perlu kontrol penuh atas konfigurasi. Anda mengatur Nginx atau Apache, menyetel kernel Linux, menjalankan background process yang kompleks, dan menyusun firewall serta jaringan privat (VPC).
-Anda ingin portabilitas. Docker membungkus OS, library, dan aplikasi dalam satu image yang berjalan sama di penyedia cloud mana pun, sehingga Anda tidak terikat aturan satu platform PaaS.
-Trafik besar dan stabil menaikkan biaya. PaaS menagih lebih mahal per unit resource daripada VM atau klaster kontainer yang Anda kelola sendiri.
+- Aplikasi butuh dependensi OS dan driver khusus. Contohnya library C/C++ tingkat sistem, driver GPU/CUDA untuk machine learning, atau versi tertentu dari ffmpeg dan tesseract yang tidak tersedia di PaaS.
+- Anda perlu kontrol penuh atas konfigurasi. Anda mengatur Nginx atau Apache, menyetel kernel Linux, menjalankan background process yang kompleks, dan menyusun firewall serta jaringan privat (VPC).
+- Anda ingin portabilitas. Docker membungkus OS, library, dan aplikasi dalam satu image yang berjalan sama di penyedia cloud mana pun, sehingga Anda tidak terikat aturan satu platform PaaS.
+- Trafik besar dan stabil menaikkan biaya. PaaS menagih lebih mahal per unit resource daripada VM atau klaster kontainer yang Anda kelola sendiri.
 
 
 ## Struktur Submission
