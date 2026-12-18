@@ -43,7 +43,7 @@ Jika kelompok kalian ingin coba platform lain (Railway, Fly.io, dll.) yang mungk
 
 2. Tabel Perbandingan Tanggung Jawab (Shared Responsibility Model)
 
-Dalam komputasi awan, pembagian tugas antara pengguna (*developer*) dan penyedia layanan PaaS mengikuti konsep **Shared Responsibility Model** (Model Tanggung Jawab Bersama). Pada model PaaS, penyedia platform mengelola seluruh infrastruktur hingga *runtime*, sehingga *developer* dapat fokus sepenuhnya pada kode aplikasi dan data.
+   Dalam komputasi awan, pembagian tugas antara pengguna (*developer*) dan penyedia layanan PaaS mengikuti konsep **Shared Responsibility Model** (Model Tanggung Jawab Bersama). Pada model PaaS, penyedia platform mengelola seluruh infrastruktur hingga *runtime*, sehingga *developer* dapat fokus sepenuhnya pada kode aplikasi dan data.
 
 | Aspek / Lapisan | Tanggung Jawab Kalian (*Developer*) | Tanggung Jawab Platform PaaS (mis. PythonAnywhere) |
 | :--- | :--- | :--- |
