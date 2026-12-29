@@ -11,18 +11,28 @@ jobs:
   demo-secret-usage:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      # TODO 1: pastikan kalian sudah membuat secret bernama DUMMY_API_KEY
-      # di Settings -> Secrets and variables -> Actions repo GitHub kalian.
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Pakai secret sebagai environment variable
         env:
           DUMMY_API_KEY: ${{ secrets.DUMMY_API_KEY }}
         run: |
-          # TODO 2: tulis command yang MENGGUNAKAN $DUMMY_API_KEY (mis. simulasi
-          # memanggil API), tapi JANGAN PERNAH mencetak nilainya langsung
-          # (mis. jangan `echo $DUMMY_API_KEY`). Buktikan GitHub otomatis
-          # mask nilainya jika sampai tercetak.
+          set -euo pipefail
+
+          # Pastikan secret terbaca
+          if [ -z "$DUMMY_API_KEY" ]; then
+            echo "ERROR: DUMMY_API_KEY kosong atau belum terdaftar."
+            exit 1
+          fi
+
           echo "Panjang API key yang dipakai: ${#DUMMY_API_KEY} karakter"
-          echo "TODO: tambahkan langkah lain yang benar-benar memakai secret ini"
+
+          # Simulasi pemakaian secret untuk request API (tanpa mencetak nilai mentah)
+          STATUS=$(curl -sS -o /dev/null -w "%{http_code}" \
+            -H "Authorization: Bearer ${DUMMY_API_KEY}" \
+            https://httpbin.org/bearer || true)
+          echo "Simulasi request selesai (HTTP status: ${STATUS})"
+
+          # Bukti masking otomatis GitHub Actions jika nilai secret sempat muncul di log
+          echo "Bukti masking (jika tercetak): ${DUMMY_API_KEY}"
