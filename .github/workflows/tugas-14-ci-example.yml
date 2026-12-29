@@ -1,7 +1,7 @@
 name: CI Example - Penggunaan GitHub Secrets
 
 on:
-  workflow_dispatch:   # bisa dijalankan manual dari tab Actions
+  workflow_dispatch:   
   push:
     branches: [main]
     paths:
